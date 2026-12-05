@@ -1,35 +1,92 @@
-<h1>Editar Livro</h1>
+@extends('layouts.app')
 
-<form action="{{ route('books.update', $book) }}" method="POST">
+@section('title', 'Editar Livro')
+
+@section('content')
+
+<h2>Editar Livro</h2>
+
+<form
+    action="{{ route('books.update', $book) }}"
+    method="POST"
+    class="formulario">
     @csrf
     @method('PUT')
 
-    <label>Título:</label>
-    <input type="text" name="titulo_livro" value="{{ $book->titulo_livro }}">
+    <div class="campo">
+        <label for="titulo_livro">Título:</label>
 
-    <br><br>
+        <input
+            type="text"
+            id="titulo_livro"
+            name="titulo_livro"
+            value="{{ old('titulo_livro', $book->titulo_livro) }}">
 
-    <label>Categoria:</label>
-    <input type="text" name="categoria" value="{{ $book->categoria }}">
+        @error('titulo_livro')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
 
-    <br><br>
+    <div class="campo">
+        <label for="categoria">Categoria:</label>
 
-    <label>Número de páginas:</label>
-    <input type="number" name="numero_paginas" value="{{ $book->numero_paginas }}">
+        <input
+            type="text"
+            id="categoria"
+            name="categoria"
+            value="{{ old('categoria', $book->categoria) }}">
 
-    <br><br>
+        @error('categoria')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
 
-    <label>Autor:</label>
-    <select name="author_id">
-        @foreach ($authors as $author)
-        <option value="{{ $author->id }}"
-            @selected($book->author_id == $author->id)>
-            {{ $author->nome }}
-        </option>
-        @endforeach
-    </select>
+    <div class="campo">
+        <label for="numero_paginas">Número de páginas:</label>
 
-    <br><br>
+        <input
+            type="number"
+            id="numero_paginas"
+            name="numero_paginas"
+            value="{{ old('numero_paginas', $book->numero_paginas) }}">
 
-    <button type="submit">Atualizar</button>
+        @error('numero_paginas')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div class="campo">
+        <label for="author_id">Autor:</label>
+
+        <select id="author_id" name="author_id">
+
+            <option value="">
+                Selecione um autor
+            </option>
+
+            @foreach ($authors as $author)
+            <option
+                value="{{ $author->id }}"
+                {{ old('author_id', $book->author_id) == $author->id ? 'selected' : '' }}>
+                {{ $author->nome }}
+            </option>
+            @endforeach
+
+        </select>
+
+        @error('author_id')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <button type="submit" class="botao botao-principal">
+        Atualizar
+    </button>
+
+    <a href="{{ route('books.index') }}" class="botao botao-secundario">
+        Cancelar
+    </a>
+
 </form>
+
+@endsection

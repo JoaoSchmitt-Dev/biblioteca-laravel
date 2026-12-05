@@ -42,13 +42,15 @@ class BookController extends Controller
         $validated = $request->validate([
             'titulo_livro' => 'required|string|max:255',
             'categoria' => 'required|string|max:255',
-            'numero_paginas' => 'required|integer',
-            'author_id' => 'required|integer'
+            'numero_paginas' => 'required|integer|min:1',
+            'author_id' => 'required|integer|exists:authors,id'
         ]);
 
         Book::create($validated);
 
-        return redirect()->route('books.index');
+        return redirect()
+            ->route('books.index')
+            ->with('success', 'Livro cadastrado com sucesso.');
     }
 
     /**
@@ -82,13 +84,15 @@ class BookController extends Controller
         $validated = $request->validate([
             'titulo_livro' => 'required|string|max:255',
             'categoria' => 'required|string|max:255',
-            'numero_paginas' => 'required|integer',
+            'numero_paginas' => 'required|integer|min:1',
             'author_id' => 'required|integer|exists:authors,id'
         ]);
 
         $book->update($validated);
 
-        return redirect()->route('books.index');
+        return redirect()
+            ->route('books.index')
+            ->with('success', 'Livro atualizado com sucesso.');
     }
 
     /**
@@ -100,6 +104,8 @@ class BookController extends Controller
 
         $book->delete();
 
-        return redirect()->route('books.index');
+        return redirect()
+            ->route('books.index')
+            ->with('success', 'Livro excluído com sucesso.');
     }
 }

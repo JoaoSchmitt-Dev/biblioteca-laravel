@@ -1,17 +1,53 @@
-<h1>Cadastrar Autor</h1>
+@extends('layouts.app')
 
-<form action="{{ route('authors.store') }}" method="POST">
+@section('title', 'Cadastrar Autor')
+
+@section('content')
+
+<h2>Cadastrar Autor</h2>
+
+<form
+    action="{{ route('authors.store') }}"
+    method="POST"
+    class="formulario">
     @csrf
 
-    <label>Nome:</label>
-    <input type="text" name="nome">
+    <div class="campo">
+        <label for="nome">Nome:</label>
 
-    <br><br>
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            value="{{ old('nome') }}">
 
-    <label>Data de nascimento:</label>
-    <input type="date" name="data_nascimento">
+        @error('nome')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
 
-    <br><br>
+    <div class="campo">
+        <label for="data_nascimento">Data de nascimento:</label>
 
-    <button type="submit">Salvar</button>
+        <input
+            type="date"
+            id="data_nascimento"
+            name="data_nascimento"
+            value="{{ old('data_nascimento') }}">
+
+        @error('data_nascimento')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <button type="submit" class="botao botao-principal">
+        Salvar
+    </button>
+
+    <a href="{{ route('authors.index') }}" class="botao botao-secundario">
+        Cancelar
+    </a>
+
 </form>
+
+@endsection

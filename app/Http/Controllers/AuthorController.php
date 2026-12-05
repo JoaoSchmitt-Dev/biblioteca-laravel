@@ -41,7 +41,9 @@ class AuthorController extends Controller
 
         Author::create($validate);
 
-        return redirect()->route('authors.index');
+        return redirect()
+            ->route('authors.index')
+            ->with('success', 'Autor cadastrado com sucesso.');
     }
 
     /**
@@ -70,14 +72,16 @@ class AuthorController extends Controller
     {
         //Atualizar um autor
 
-        $validated = $request->validate([
+        $validate = $request->validate([
             'nome' => 'required|string|max:255',
             'data_nascimento' => 'required|date'
         ]);
 
-        $author->update($validated);
+        $author->update($validate);
 
-        return redirect()->route('authors.index');
+        return redirect()
+            ->route('authors.index')
+            ->with('success', 'Autor atualizado com sucesso.');
     }
 
     /**
@@ -89,6 +93,8 @@ class AuthorController extends Controller
 
         $author->delete();
 
-        return redirect()->route('authors.index');
+        return redirect()
+            ->route('authors.index')
+            ->with('success', 'Autor excluído com sucesso.');
     }
 }

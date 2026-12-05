@@ -1,18 +1,54 @@
-<h1>Editar Autor</h1>
+@extends('layouts.app')
 
-<form action="{{ route('authors.update', $author) }}" method="POST">
+@section('title', 'Editar Autor')
+
+@section('content')
+
+<h2>Editar Autor</h2>
+
+<form
+    action="{{ route('authors.update', $author) }}"
+    method="POST"
+    class="formulario">
     @csrf
     @method('PUT')
 
-    <label>Nome:</label>
-    <input type="text" name="nome" value="{{ $author->nome }}">
+    <div class="campo">
+        <label for="nome">Nome:</label>
 
-    <br><br>
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            value="{{ old('nome', $author->nome) }}">
 
-    <label>Data de nascimento:</label>
-    <input type="date" name="data_nascimento" value="{{ $author->data_nascimento }}">
+        @error('nome')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
 
-    <br><br>
+    <div class="campo">
+        <label for="data_nascimento">Data de nascimento:</label>
 
-    <button type="submit">Atualizar</button>
+        <input
+            type="date"
+            id="data_nascimento"
+            name="data_nascimento"
+            value="{{ old('data_nascimento', $author->data_nascimento) }}">
+
+        @error('data_nascimento')
+        <p class="erro">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <button type="submit" class="botao botao-principal">
+        Atualizar
+    </button>
+
+    <a href="{{ route('authors.index') }}" class="botao botao-secundario">
+        Cancelar
+    </a>
+
 </form>
+
+@endsection
